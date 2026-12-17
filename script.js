@@ -135,7 +135,10 @@ console.log("CONFIRM BUTTON CLICKED");
         "Por favor, inicia sesión para enviar tu informe.";
 
     successMessage.style.display = "block";
+
+
     return;
+
 }
 
     confirmReport.disabled = true;
@@ -201,6 +204,17 @@ try {
         // Display success message
         successMessage.textContent = "Tu informe se ha enviado correctamente. Tu equipo lo revisará en breve.";
         successMessage.style.display = "block";
+
+        document.getElementById("dashboard-after-submit")?.remove();
+
+        const dashboardButton = document.createElement("a");
+
+        dashboardButton.id = "dashboard-after-submit";
+        dashboardButton.href = "dashboard.html";
+        dashboardButton.textContent = "Ir a mi panel";
+        dashboardButton.className = "btn";
+
+successMessage.insertAdjacentElement("afterend", dashboardButton);
         // Reset form
         reportForm.reset();
 
