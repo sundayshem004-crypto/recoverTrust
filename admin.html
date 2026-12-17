@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RecoverTrust | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="admin-page">
+
+    <!-- Header -->
+    <header class="admin-header">
+
+        <div class="admin-logo">
+            <h2>RecoverTrust</h2>
+            <span>Admin Panel</span>
+        </div>
+
+        <div class="admin-header-right">
+
+            <span class="admin-name">
+                <i class="fas fa-user-shield"></i>
+                Administrator
+            </span>
+
+            <button type="button" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="admin-container">
+
+        <!-- Welcome -->
+        <section class="admin-welcome">
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage scam reports, monitor client conversations,
+                and oversee your support team.
+            </p>
+
+        </section>
+
+        <!-- Overview -->
+        <section class="overview-section">
+
+            <h2>Overview</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+
+                    <div>
+                        <h3>Total Users</h3>
+                        <p>0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+
+                    <div>
+                        <h3>Scam Reports</h3>
+                        <p>0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-comments"></i>
+                    </div>
+
+                    <div>
+                        <h3>Conversations</h3>
+                        <p>0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-headset"></i>
+                    </div>
+
+                    <div>
+                        <h3>Support Representatives</h3>
+                        <p>0</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Reports Management -->
+        <section class="admin-section" id="reports">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Scam Reports</h2>
+                    <p>Review and manage reports submitted by clients.</p>
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Client</th>
+                            <th>Category</th>
+                            <th>Amount Lost</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reports-table-body">
+
+    <tr>
+        <td colspan="6">Loading reports...</td>
+    </tr>
+
+</tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- REPORT DETAILS -->
+<section class="admin-section" id="report-details" style="display: none;">
+
+    <div class="section-heading">
+        <h2>Report Details</h2>
+
+        <button type="button" id="close-report-details">
+            Close
+        </button>
+    </div>
+
+    <div id="report-details-content"></div>
+
+</section>
+
+        <!-- Client Conversations -->
+        <section class="admin-section" id="conversations">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Client Conversations</h2>
+                    <p>
+                        Monitor client messages and manage support conversations.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="conversation-layout">
+
+                <!-- Conversation List -->
+                <div class="conversation-list">
+
+                    <div class="conversation-list-header">
+                        <h3>Inbox</h3>
+                    </div>
+
+                    <div class="admin-conversation-item">
+
+                        <div class="client-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+
+                        <div class="client-details">
+
+                            <h4>Sample Client</h4>
+
+                            <p>I need assistance with my report.</p>
+
+                            <small>Example conversation</small>
+
+                        </div>
+
+                        <span class="conversation-indicator"></span>
+
+                    </div>
+
+                    <div class="empty-conversations">
+                        <p>
+                            Real client conversations will appear here
+                            when the backend is connected.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Chat Window -->
+                <div class="admin-chat">
+
+                    <div class="admin-chat-header">
+
+                        <div>
+                            <h3>Conversation</h3>
+
+                            <p>
+                                Select a client to view their messages.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="admin-chat-messages">
+
+                        <p class="chat-placeholder">
+
+                            <i class="fas fa-comments"></i>
+
+                            Select a conversation to view messages.
+
+                        </p>
+
+                    </div>
+
+                    <div id="admin-image-preview"></div>
+
+                    <form class="admin-chat-form">
+
+    <input
+        type="file"
+        id="admin-chat-image"
+        accept="image/*"
+        hidden
+    >
+
+    <button type="button" id="admin-attach-image" title="Attach photo">
+        <i class="fas fa-image"></i>
+    </button>
+
+    <input
+        type="text"
+        placeholder="Type your reply..."
+        id="admin-chat-input"
+    >
+
+    <button type="submit">
+        <i class="fas fa-paper-plane"></i>
+    </button>
+
+</form>
+
+                </div>
+
+            </div>
+
+            <!-- Assign Representative -->
+            <div class="assignment-section">
+
+                <h3>Assign Support Representative</h3>
+
+                <p>
+                    Assign or reassign the selected conversation
+                    to a support representative.
+                </p>
+
+                <div class="assignment-controls">
+
+                    <select id="representative-select">
+
+                        <option value="">
+                            Select a representative
+                        </option>
+
+                    </select>
+
+                    <button type="button" class="assign-btn" disabled>
+                        Assign Conversation
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Support Representatives -->
+        <section class="admin-section" id="representatives">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Support Representatives</h2>
+
+                    <p>
+                        View and manage your support team.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Representative</th>
+                            <th>Email Address</th>
+                            <th>Assigned Conversations</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td colspan="4" class="empty-table">
+                                Registered support representatives
+                                will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="admin-footer">
+
+        <p>
+            &copy; 2026 RecoverTrust. All rights reserved.
+        </p>
+
+    </footer>
+    
+     <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

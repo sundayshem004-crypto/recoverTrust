@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Panel de usuario de RecoverTrust">
+
+    <title>Mi Panel | RecoverTrust</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- HEADER -->
+    <header class="user-header">
+
+        <div class="user-logo">
+            <h2>RecoverTrust</h2>
+        </div>
+
+        <div class="user-header-icons">
+
+            <button type="button" class="header-icon" id="notification-btn"
+                aria-label="Notificaciones" title="Notificaciones">
+                <i class="fas fa-bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+
+            <div id="notification-panel" class="notification-panel">
+    <h3>Notificaciones</h3>
+
+    <div class="notification-list">
+        <div class="notification-item">
+    <p>Tu informe se ha recibido correctamente.</p>
+    <small>Hace unos momentos</small>
+</div>
+
+<div class="notification-item">
+    <p>Estamos esperando la revisión de nuestro equipo.</p>
+    <small>Hace 5 minutos</small>
+</div>
+    </div>
+</div>
+
+            <button type="button" class="header-icon"
+                aria-label="Mi perfil" title="Mi perfil">
+                <i class="fas fa-user"></i>
+            </button>
+
+            <button type="button" class="header-icon logout-icon"
+                aria-label="Cerrar sesión" title="Cerrar sesión">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="user-dashboard">
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+
+            <h1>¡Bienvenido, <span id="user-name">Usuario</span>!</h1>
+
+            <p>
+                Estamos aquí para ayudarte.
+                Mantente conectado con nuestro equipo de soporte.
+            </p>
+
+        </section>
+
+
+        <!-- MESSAGES -->
+        <section class="user-messages" id="messages">
+
+            <div class="messages-heading">
+                <h2>Mensajes</h2>
+
+                <span class="message-count" id="message-count">0 nuevos</span>
+            </div>
+
+            <div class="message-content">
+                   <div class="conversation-item">
+    <div class="conversation-avatar">
+        <i class="fa-solid fa-headset"></i>
+    </div>
+
+    <div class="conversation-details">
+        <h4>Equipo de RecoverTrust</h4>
+        <p>Bienvenido a RecoverTrust. Estamos aquí para ayudarte.</p>
+        <small>Hace unos momentos</small>
+    </div>
+
+    <span class="unread-message"></span>
+
+                    
+                </div>
+     </div>
+            <div class="chat-window" id="chat-window">
+
+    <div class="chat-header">
+        <button id="back-to-messages">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div>
+            <h4>Equipo de RecoverTrust</h4>
+            <small>Equipo de soporte</small>
+        </div>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+        <div class="received-message">
+            Hola, bienvenido a RecoverTrust.
+            ¿En qué podemos ayudarte?
+        </div>
+    </div>
+
+   <div id="client-image-preview"></div>
+
+<form id="chat-form">
+
+    <input
+        type="file"
+        id="client-chat-image"
+        accept="image/*"
+        hidden
+    >
+
+    <button type="button" id="client-attach-image" title="Adjuntar foto">
+        <i class="fas fa-image"></i>
+    </button>
+
+    <input
+        type="text"
+        id="chat-input"
+        placeholder="Escribe tu mensaje..."
+    >
+
+    <button type="submit">
+        <i class="fas fa-paper-plane"></i>
+    </button>
+
+</form>
+
+</div>
+
+        </section>
+
+
+        <!-- MY REPORTS -->
+        <section class="user-reports" id="my-reports">
+
+            <div class="reports-heading">
+                <h2>Mis informes</h2>
+
+                <a href="report.html" class="view-reports">
+                    Ver informes
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="report-summary">
+
+                <div class="report-item">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Enviados</h3>
+                    <p>0</p>
+                </div>
+
+                <div class="report-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>Pendientes</h3>
+                    <p>0</p>
+                </div>
+
+                <div class="report-item">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Resueltos</h3>
+                    <p>0</p>
+                </div>
+
+            </div>
+
+            <a href="report.html" class="submit-report">
+                <i class="fas fa-plus"></i>
+                Enviar un nuevo informe
+            </a>
+
+        </section>
+
+
+        <!-- NOTIFICATIONS -->
+        <section class="user-notifications" id="notifications">
+
+            <h2>Notificaciones</h2>
+
+            <div class="notification-content">
+
+                <i class="fas fa-bell"></i>
+
+                <p>No tienes notificaciones nuevas.</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+backend/node_modules/
+
+.env
+.env.*
+!.env.example
+
+backend/upload/
+backend/uploads/
+
+.DS_Store
+backend/createAdmin.js

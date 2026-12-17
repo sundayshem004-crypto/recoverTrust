@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecoverTrust|Report Scam</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+     <header class="main-header">
+        <nav >
+            <a href="index.html" class="logo">RecoverTrust</a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Inicio</a>
+                 <a href="#how-it-works">Como funciona</a>
+                  <a href="#about">Sobre nosotros</a>
+                   <a href="#contact">Contacto</a>
+                  
+            </div>
+              <i class="fa-solid fa-bars" id="menu-bar"></i>
+          
+
+           
+        </nav>
+
+    </header>
+
+    
+<main class="report-container">
+    <div class="report-header">
+        <h1>Reportar una estafa</h1>
+        <p>
+            Proporciona los detalles del incidente.
+            Nuestro equipo revisará tu informe.
+        </p>
+    </div>
+
+    <form id="report-form">
+
+        <div class="form-group">
+            <label for="scam-category">Tipo de estafa</label>
+            <select id="scam-category" name="scamCategory" required>
+                <option value="">Selecciona una categoría</option>
+                <option value="investment">Estafa de inversión</option>
+                <option value="crypto">Estafa de criptomonedas</option>
+                <option value="employment">Estafa laboral / fraude en el empleo</option>
+                <option value="shopping">Estafa de compras en línea</option>
+                <option value="identity">Robo de identidad</option>
+                <option value="other">Otro</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="input-amount">Cantidad perdida</label>
+            <input
+                type="number"
+                id="input-amount"
+                name="amount"
+                placeholder="Cantidad"
+                min="0"
+                step="0.01"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+    <label for="currency">Moneda</label>
+
+    <select id="currency" name="currency" required>
+        <option value="">Selecciona tu moneda</option>
+        <option value="EUR">Euro (EUR) - España</option>
+        <option value="USD">Dólar estadounidense (USD)</option>
+        <option value="MXN">Peso mexicano (MXN)</option>
+        <option value="ARS">Peso argentino (ARS)</option>
+        <option value="COP">Peso colombiano (COP)</option>
+        <option value="CLP">Peso chileno (CLP)</option>
+        <option value="PEN">Sol peruano (PEN)</option>
+        <option value="VES">Bolívar venezolano (VES)</option>
+        <option value="UYU">Peso uruguayo (UYU)</option>
+        <option value="PYG">Guaraní paraguayo (PYG)</option>
+        <option value="BOB">Boliviano (BOB)</option>
+    </select>
+</div>
+
+        <div class="form-group">
+            <label for="platform">Sitio web o plataforma</label>
+            <input
+                type="text"
+                id="platform"
+                name="platform"
+                placeholder="Nombre o URL de la plataforma"
+                required
+            >
+        </div>
+        <div class="form-group">
+            <label for="incident-description">Describe lo sucedido</label>
+            <textarea
+                id="incident-description"
+                name="description"
+                placeholder="Explica cómo ocurrió la estafa..."
+                rows="5"
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="evidence">Adjuntar pruebas</label>
+            <input
+                type="file"
+                id="evidence"
+                name="evidence"
+                accept="image/*,.pdf"
+                multiple
+            >
+            <div id="image-preview"></div>
+            <small>Adjunta capturas de pantalla o documentos relevantes.</small>
+        </div>
+
+        <p id="form-message"></p>
+
+        <button type="submit" class="submit-btn">
+            Enviar informe
+        </button>
+
+    </form>
+
+    <div id="review-section">
+        <h1>Revisar informe</h1>
+        <p>Confirma la información antes de enviarla.</p>
+
+        <div id="review-details"></div>
+        <div id="review-evidence"></div>
+        
+        <button id="edit-report">Editar informe</button>
+         <button type="button" id="confirm-report">Confirmar informe</button>
+    </div>
+
+    <p id="success-message"></p>
+</main>
+
+
+    <script src="script.js"></script>
+  
+    
+</body>
+</html>

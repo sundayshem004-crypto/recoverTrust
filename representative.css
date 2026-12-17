@@ -1,0 +1,395 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.representative-page {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #263449;
+}
+
+/* HEADER */
+
+.rep-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    background: #102b50;
+    color: #fff;
+}
+
+.rep-logo h2 {
+    font-size: 24px;
+    color: #fff;
+}
+
+.rep-logo span {
+    display: block;
+    font-size: 12px;
+    color: #c4d5e9;
+    margin-top: 4px;
+}
+
+.rep-header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.rep-role {
+    font-size: 14px;
+    color: #dce8f5;
+}
+
+.rep-logout {
+    background: #f28c28;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.rep-logout:hover {
+    background: #d97717;
+}
+
+/* MAIN DASHBOARD */
+
+.rep-dashboard {
+    width: 90%;
+    max-width: 1400px;
+    margin: 35px auto;
+}
+
+.rep-welcome {
+    margin-bottom: 30px;
+}
+
+.rep-welcome h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #102b50;
+}
+
+.rep-welcome p {
+    color: #718096;
+    font-size: 15px;
+}
+
+/* STATISTICS */
+
+.rep-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.rep-stat-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.rep-stat-card > i {
+    font-size: 25px;
+    color: #f28c28;
+    background: #fff1e2;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.rep-stat-card h3 {
+    font-size: 14px;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.rep-stat-card p {
+    font-size: 24px;
+    font-weight: bold;
+    color: #102b50;
+}
+
+/* CONVERSATIONS */
+
+.rep-conversations {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 20px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 550px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.rep-conversation-list {
+    border-right: 1px solid #e5eaf1;
+    padding-right: 15px;
+}
+
+.rep-section-heading {
+    padding: 10px 5px 20px;
+}
+
+.rep-section-heading h2 {
+    font-size: 19px;
+    color: #102b50;
+}
+
+.rep-conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #f1f6fd;
+    transition: background 0.2s;
+}
+
+.rep-conversation-item:hover {
+    background: #e5efff;
+}
+
+.rep-avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #dce9fb;
+    color: #174b83;
+    border-radius: 50%;
+}
+
+.rep-conversation-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rep-conversation-info h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #102b50;
+}
+
+.rep-conversation-info p {
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 5px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.rep-conversation-info small {
+    font-size: 11px;
+    color: #f28c28;
+}
+
+.rep-unread-dot {
+    width: 9px;
+    height: 9px;
+    background: #f28c28;
+    border-radius: 50%;
+}
+
+/* CHAT AREA */
+
+.rep-chat-area {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rep-chat-header {
+    padding: 10px 5px 18px;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.rep-chat-header h3 {
+    font-size: 18px;
+    color: #102b50;
+    margin-bottom: 7px;
+}
+
+.rep-chat-header span {
+    font-size: 12px;
+    color: #718096;
+}
+
+.rep-chat-messages {
+    flex: 1;
+    min-height: 350px;
+    max-height: 430px;
+    overflow-y: auto;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rep-empty-message {
+    margin: auto;
+    text-align: center;
+    color: #9aa8b8;
+}
+
+.rep-empty-message i {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.rep-empty-message p {
+    font-size: 14px;
+}
+
+/* CHAT MESSAGE BUBBLES */
+
+.rep-received-message,
+.rep-sent-message {
+    max-width: 75%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.rep-received-message {
+    align-self: flex-start;
+    background: #edf2f8;
+    color: #263449;
+}
+
+.rep-sent-message {
+    align-self: flex-end;
+    background: #174b83;
+    color: #fff;
+}
+
+.rep-sent-message small,
+.rep-received-message small {
+    display: block;
+    font-size: 10px;
+    margin-top: 5px;
+    text-align: right;
+    opacity: 0.75;
+}
+
+/* CHAT FORM */
+
+.rep-chat-form {
+    display: flex;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #e5eaf1;
+}
+
+.rep-chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #dce3ec;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.rep-chat-form input:focus {
+    border-color: #174b83;
+}
+
+.rep-chat-form button {
+    width: 48px;
+    border: none;
+    border-radius: 6px;
+    background: #f28c28;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.rep-chat-form button:hover {
+    background: #d97717;
+}
+
+.rep-chat-form button:disabled {
+    background: #b8c2ce;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+    .rep-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .rep-conversations {
+        grid-template-columns: 1fr;
+    }
+
+    .rep-conversation-list {
+        border-right: none;
+        border-bottom: 1px solid #e5eaf1;
+        padding: 0 0 20px;
+    }
+
+    .rep-chat-messages {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 500px) {
+    .rep-header {
+        padding: 15px 4%;
+    }
+
+    .rep-logo h2 {
+        font-size: 19px;
+    }
+
+    .rep-header-right {
+        gap: 10px;
+    }
+
+    .rep-role {
+        display: none;
+    }
+
+    .rep-logout {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .rep-dashboard {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .rep-welcome h1 {
+        font-size: 23px;
+    }
+
+    .rep-conversations {
+        padding: 12px;
+    }
+
+    .rep-received-message,
+    .rep-sent-message {
+        max-width: 90%;
+    }
+}

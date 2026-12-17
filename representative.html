@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Representative | RecoverTrust</title>
+
+    <link rel="stylesheet" href="representative.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="representative-page">
+
+<header class="rep-header">
+    <div class="rep-logo">
+        <h2>RecoverTrust</h2>
+        <span>Support Panel</span>
+    </div>
+
+    <div class="rep-header-right">
+        <span class="rep-role">Support Representative</span>
+
+        <button type="button" class="rep-logout">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+        </button>
+    </div>
+</header>
+
+<main class="rep-dashboard">
+
+    <section class="rep-welcome">
+        <h1>Welcome, Support Team</h1>
+        <p>Manage your assigned client conversations.</p>
+    </section>
+
+    <section class="rep-stats">
+
+        <div class="rep-stat-card">
+            <i class="fas fa-comments"></i>
+            <div>
+                <h3>Assigned Conversations</h3>
+                <p id="assigned-count">0</p>
+            </div>
+        </div>
+
+        <div class="rep-stat-card">
+            <i class="fas fa-clock"></i>
+            <div>
+                <h3>Waiting for Reply</h3>
+                <p id="waiting-count">0</p>
+            </div>
+        </div>
+
+        <div class="rep-stat-card">
+            <i class="fas fa-check-circle"></i>
+            <div>
+                <h3>Resolved</h3>
+                <p id="resolved-count">0</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="rep-conversations">
+
+        <div class="rep-conversation-list">
+            <div class="rep-section-heading">
+                <h2>My Conversations</h2>
+            </div>
+
+            <div id="assigned-conversations">
+
+                <div class="rep-conversation-item">
+                    <div class="rep-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="rep-conversation-info">
+                        <h4>Sample Client</h4>
+                        <p>I need help with my report.</p>
+                        <small>Pending response</small>
+                    </div>
+
+                    <span class="rep-unread-dot"></span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="rep-chat-area">
+
+            <div class="rep-chat-header">
+                <h3 id="client-name">Select a conversation</h3>
+                <span id="conversation-status">No conversation selected</span>
+            </div>
+
+            <div class="rep-chat-messages" id="rep-chat-messages">
+                <div class="rep-empty-message">
+                    <i class="fas fa-comments"></i>
+                    <p>Select a conversation to view messages.</p>
+                </div>
+            </div>
+
+            <form class="rep-chat-form" id="rep-chat-form">
+                <input
+                    type="text"
+                    id="rep-chat-input"
+                    placeholder="Type your reply..."
+                    disabled
+                    required
+                >
+
+                <button type="submit" disabled>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="representative.js"></script>
+
+</body>
+</html>

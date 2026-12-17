@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Inicia sesión en RecoverTrust para gestionar tus informes y recibir asistencia.">
+
+    <title>Iniciar sesión | RecoverTrust</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+
+        <div class="logo">
+            <a href="index.html">RecoverTrust</a>
+        </div>
+
+        <a href="index.html" class="back-home">
+            <i class="fas fa-arrow-left"></i>
+            Volver al inicio
+        </a>
+
+    </header>
+
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-header">
+
+                <h1>Iniciar sesión</h1>
+
+                <p>
+                    Accede a tu cuenta para gestionar tus informes
+                    y recibir actualizaciones.
+                </p>
+
+            </div>
+
+
+            <form id="login-form" novalidate>
+
+                <div class="form-group">
+
+                    <label for="login-email">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="Introduce tu correo electrónico"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="login-password">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Introduce tu contraseña"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="forgot-password">
+                    <a href="#" id="forgot-password">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+
+
+                <p id="login-message"></p>
+
+
+                <button type="submit" class="auth-btn">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+
+            <div class="auth-footer">
+
+                <p>
+                    ¿No tienes una cuenta?
+                    <a href="register.html">Crear cuenta</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="login.js"></script>
+
+</body>
+</html>

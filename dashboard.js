@@ -1,0 +1,312 @@
+
+const token = localStorage.getItem("token");
+
+const socket = io("http://localhost:3000", {
+    auth: {
+        token: token
+    }
+});
+
+socket.on("connect", () => {
+    console.log("Client connected to RecoverTrust messaging server.");
+});
+
+socket.on("connect_error", (error) => {
+    console.error("Socket connection failed:", error.message);
+});
+
+
+let supportConversationId = null;
+
+async function loadSupportConversation() {
+    try {
+        const response = await fetch(
+            "http://localhost:3000/conversations/my-support",
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not load support conversation.");
+        }
+
+        supportConversationId = data.conversation._id;
+
+        socket.emit("joinConversation", supportConversationId);
+
+        await loadSupportMessages();
+
+        console.log("Support conversation loaded:", supportConversationId);
+
+    } catch (error) {
+        console.error("Support conversation error:", error.message);
+    }
+}
+
+loadSupportConversation();
+
+
+async function loadSupportMessages() {
+    try {
+        const response = await fetch(
+            `http://localhost:3000/conversations/${supportConversationId}/messages`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not load messages.");
+        }
+
+        chatMessages.innerHTML = "";
+
+       data.messages.forEach(message => {
+    receiveMessage(message);
+});
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    } catch (error) {
+        console.error("Message loading error:", error.message);
+    }
+}
+
+const notificationBtn = document.getElementById("notification-btn");
+const notificationPanel = document.getElementById("notification-panel");
+const notificationDot = document.querySelector(".notification-dot");
+
+
+const user = JSON.parse(localStorage.getItem("user"));
+
+const userName = document.getElementById("user-name");
+
+if (user && userName) {
+    userName.textContent = user.fullName;
+}
+
+notificationBtn.addEventListener("click", function () {
+    notificationPanel.style.display =
+        notificationPanel.style.display === "block" ? "none" : "block";
+});
+
+document.addEventListener("click", function(event) {
+
+    if (
+        !notificationPanel.contains(event.target) &&
+        !notificationBtn.contains(event.target)
+    ) {
+        notificationPanel.style.display = "none";
+    }
+    notificationDot.style.display = "none";
+
+});
+
+const conversationItem = document.querySelector(".conversation-item");
+const chatWindow = document.getElementById("chat-window");
+const messageContent = document.querySelector(".message-content");
+const backButton = document.getElementById("back-to-messages");
+
+conversationItem.addEventListener("click", function() {
+    conversationItem.style.display = "none";
+    chatWindow.style.display = "block";
+
+    // Reset unread count
+    messageCount.textContent = "0 nuevos";
+
+    // Hide unread indicators
+    unreadMessage.style.display = "none";
+    notificationDot.style.display = "none";
+});
+
+backButton.addEventListener("click", function() {
+    chatWindow.style.display = "none";
+    conversationItem.style.display = "flex";
+});
+
+const chatForm = document.getElementById("chat-form");
+const chatInput = document.getElementById("chat-input");
+const chatMessages = document.getElementById("chat-messages");
+const conversationPreview = document.querySelector(".conversation-details p");
+const conversationTime = document.querySelector(".conversation-details small");
+const unreadMessage = document.querySelector(".unread-message");
+const messageCount = document.getElementById("message-count")
+
+function receiveMessage(message) {
+    const currentUser = JSON.parse(localStorage.getItem("user"));
+
+    const senderId = message.sender?._id || message.sender;
+    const currentUserId = currentUser.id || currentUser._id;
+
+    const isSent = senderId?.toString() === currentUserId?.toString();
+
+    const messageElement = document.createElement("div");
+    const timeElement = document.createElement("small");
+
+    messageElement.classList.add(
+        isSent ? "sent-message" : "received-message"
+    );
+
+    if (message.text) {
+        const textElement = document.createElement("p");
+        textElement.textContent = message.text;
+        messageElement.appendChild(textElement);
+    }
+
+    if (message.image && message.image.startsWith("/upload/chat/")) {
+        const imageElement = document.createElement("img");
+
+        imageElement.src = `http://localhost:3000${message.image}`;
+        imageElement.alt = "Chat attachment";
+        imageElement.style.maxWidth = "200px";
+        imageElement.style.borderRadius = "8px";
+        imageElement.style.display = "block";
+
+        messageElement.appendChild(imageElement);
+    }
+
+    timeElement.textContent = new Date(message.createdAt)
+        .toLocaleTimeString("es-ES", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+    messageElement.appendChild(timeElement);
+    chatMessages.appendChild(messageElement);
+
+    conversationPreview.textContent =
+        message.text || (message.image ? "Imagen adjunta" : "");
+
+    conversationTime.textContent = "Ahora";
+
+    if (!isSent && chatWindow.style.display !== "block") {
+        unreadMessage.style.display = "block";
+        notificationDot.style.display = "block";
+    }
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+// Receive messages from the server
+socket.on("newMessage", function(message) {
+    console.log("CLIENT RECEIVED:", message);
+    receiveMessage(message);
+});
+
+// Send messages to the server
+
+chatForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+    const file = clientChatImage.files[0];
+
+    if (!supportConversationId) return;
+    if (!message && !file) return;
+
+    let imagePath = null;
+
+    try {
+        if (file) {
+            const formData = new FormData();
+            formData.append("image", file);
+
+            const uploadResponse = await fetch(
+                `http://localhost:3000/conversations/${supportConversationId}/upload-image`,
+                {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: formData
+                }
+            );
+
+            const uploadData = await uploadResponse.json();
+
+            if (!uploadResponse.ok) {
+                throw new Error(
+                    uploadData.message || "Image upload failed."
+                );
+            }
+
+            imagePath = uploadData.image;
+        }
+
+        socket.emit("sendMessage", {
+            conversationId: supportConversationId,
+            text: message,
+            image: imagePath
+        }, function(response) {
+            if (!response || !response.success) {
+                console.error(
+                    response?.message || "Message could not be sent."
+                );
+                return;
+            }
+
+            chatInput.value = "";
+            clientChatImage.value = "";
+            clientImagePreview.innerHTML = "";
+        });
+
+    } catch (error) {
+        console.error("Message sending error:", error);
+    }
+});
+
+
+const logoutButton = document.querySelector(".logout-icon");
+
+logoutButton.addEventListener("click", function() {
+
+    const confirmLogout = confirm("¿Estás seguro de que quieres cerrar sesión?");
+
+    if (confirmLogout) {
+        window.location.href = "login.html";
+    }
+
+});
+
+const clientAttachImage = document.getElementById("client-attach-image");
+const clientChatImage = document.getElementById("client-chat-image");
+
+clientAttachImage.addEventListener("click", function() {
+    clientChatImage.click();
+});
+
+const clientImagePreview = document.getElementById("client-image-preview");
+
+clientChatImage.addEventListener("change", function() {
+    const file = clientChatImage.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        clientChatImage.value = "";
+        return;
+    }
+
+    const image = document.createElement("img");
+
+    image.src = URL.createObjectURL(file);
+    image.style.width = "100px";
+    image.style.height = "100px";
+    image.style.objectFit = "cover";
+    image.style.borderRadius = "8px";
+
+    clientImagePreview.replaceChildren(image);
+});
+
+clientImagePreview.addEventListener("click", function() {
+    clientChatImage.value = "";
+    clientImagePreview.innerHTML = "";
+});
