@@ -130,10 +130,13 @@ editReport.addEventListener('click',function(){
 console.log("CONFIRM BUTTON CLICKED");
     const token = localStorage.getItem("token");
 
-    if (!token) {
-        successMessage.textContent = "Por favor, inicia sesión para enviar tu informe.";
-        return;
-    }
+   if (!token) {
+    successMessage.textContent =
+        "Por favor, inicia sesión para enviar tu informe.";
+
+    successMessage.style.display = "block";
+    return;
+}
 
     confirmReport.disabled = true;
 
