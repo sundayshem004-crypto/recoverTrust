@@ -34,7 +34,7 @@ loginForm.addEventListener("submit", async function(event) {
         loginMessage.style.color = "blue";
         loginMessage.textContent = "Iniciando sesión...";
 
-        const response = await fetch("http://localhost:3000/login", {
+        const response = await fetch("https://recovertrust-production.up.railway.app/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
