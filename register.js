@@ -39,11 +39,7 @@ registerForm.addEventListener("submit", async function(event) {
     }
 
   try {
-    const response = await fetch("http://localhost:3000/register", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
+   const response = await fetch("https://recovertrust-production.up.railway.app/register", {
         body: JSON.stringify({
             fullName: fullName.value.trim(),
             email: email.value.trim(),
