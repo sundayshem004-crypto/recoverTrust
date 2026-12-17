@@ -9,4 +9,3 @@ backend/upload/
 backend/uploads/
 
 .DS_Store
-backend/createAdmin.js

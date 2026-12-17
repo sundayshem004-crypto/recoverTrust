@@ -151,7 +151,7 @@ console.log("CONFIRM BUTTON CLICKED");
         });
         console.log("Files being uploaded:", files);
 
-        const response = await fetch("http://localhost:3000/reports", {
+      const response = await fetch("https://recovertrust-production.up.railway.app/reports", {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${token}`
