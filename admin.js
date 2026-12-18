@@ -13,7 +13,7 @@ if (!adminToken) {
 
 const token = localStorage.getItem("adminToken");
 
-const socket = io("http://localhost:3000", {
+const socket = io("https://recovertrust-production.up.railway.app", {
     auth: {
         token: token
     }
@@ -66,14 +66,13 @@ let selectedConversation = null;
 async function loadConversations() {
     try {
         const response = await fetch(
-            "http://localhost:3000/admin/conversations",
+            "https://recovertrust-production.up.railway.app/admin/conversations",
             {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
             }
         );
-
         const data = await response.json();
 
         if (!response.ok) {
@@ -124,15 +123,14 @@ async function openConversation(conversation) {
 
     socket.emit("joinConversation", conversation._id);
 
-    const response = await fetch(
-        `http://localhost:3000/conversations/${conversation._id}/messages`,
-        {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
+   const response = await fetch(
+    `https://recovertrust-production.up.railway.app/conversations/${conversation._id}/messages`,
+    {
+        headers: {
+            Authorization: `Bearer ${token}`
         }
-    );
-
+    }
+);
     const data = await response.json();
 
     if (!response.ok) {
@@ -173,7 +171,7 @@ function displayAdminMessage(message) {
 if (message.image && message.image.startsWith("/upload/chat/")) {
     const imageElement = document.createElement("img");
 
-    imageElement.src = `http://localhost:3000${message.image}`;
+    imageElement.src = `https://recovertrust-production.up.railway.app${message.image}`;
     imageElement.alt = "Chat attachment";
     imageElement.style.maxWidth = "200px";
     imageElement.style.borderRadius = "8px";
@@ -224,8 +222,8 @@ chatForm.addEventListener("submit", async function(event) {
             const formData = new FormData();
             formData.append("image", file);
 
-            const uploadResponse = await fetch(
-                `http://localhost:3000/conversations/${selectedConversation._id}/upload-image`,
+           const uploadResponse = await fetch(
+                  `https://recovertrust-production.up.railway.app/conversations/${selectedConversation._id}/upload-image`,
                 {
                     method: "POST",
                     headers: {
@@ -347,7 +345,7 @@ async function loadReports() {
     const tableBody = document.getElementById("reports-table-body");
 
     try {
-        const response = await fetch("http://localhost:3000/admin/reports", {
+        const response = await fetch("https://recovertrust-production.up.railway.app/admin/reports", {
     headers: {
         "Authorization": `Bearer ${token}`
     }
@@ -420,7 +418,7 @@ row.querySelector(".status-btn").addEventListener("click", async () => {
 
     try {
         const response = await fetch(
-            `http://localhost:3000/admin/reports/${report._id}/status`,
+              `https://recovertrust-production.up.railway.app/admin/reports/${report._id}/status`,
             {
                 method: "PATCH",
                headers: {
@@ -498,7 +496,7 @@ function showReportDetails(report) {
         report.evidence.forEach(file => {
             const link = document.createElement("a");
 
-            link.href = `http://localhost:3000${file.path}`;
+            link.href  = `https://recovertrust-production.up.railway.app${file.path}`;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
             link.textContent = `View ${file.fileName}`;

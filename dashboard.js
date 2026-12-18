@@ -1,7 +1,7 @@
 
-const token = localStorage.getItem("token");
+const token = localStorage.getItem ("token");
 
-const socket = io("http://localhost:3000", {
+const socket = io("https://recovertrust-production.up.railway.app", {
     auth: {
         token: token
     }
@@ -21,7 +21,7 @@ let supportConversationId = null;
 async function loadSupportConversation() {
     try {
         const response = await fetch(
-            "http://localhost:3000/conversations/my-support",
+            "https://recovertrust-production.up.railway.app/conversations/my-support",
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -48,19 +48,19 @@ async function loadSupportConversation() {
     }
 }
 
-loadSupportConversation();
+
 
 
 async function loadSupportMessages() {
     try {
-        const response = await fetch(
-            `http://localhost:3000/conversations/${supportConversationId}/messages`,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            }
-        );
+       const response = await fetch(
+    `https://recovertrust-production.up.railway.app/conversations/${supportConversationId}/messages`,
+    {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    }
+);
 
         const data = await response.json();
 
@@ -140,6 +140,8 @@ const conversationTime = document.querySelector(".conversation-details small");
 const unreadMessage = document.querySelector(".unread-message");
 const messageCount = document.getElementById("message-count")
 
+loadSupportConversation();
+
 function receiveMessage(message) {
     const currentUser = JSON.parse(localStorage.getItem("user"));
 
@@ -164,8 +166,7 @@ function receiveMessage(message) {
     if (message.image && message.image.startsWith("/upload/chat/")) {
         const imageElement = document.createElement("img");
 
-        imageElement.src = `http://localhost:3000${message.image}`;
-        imageElement.alt = "Chat attachment";
+        imageElement.src = `https://recovertrust-production.up.railway.app${message.image}`;
         imageElement.style.maxWidth = "200px";
         imageElement.style.borderRadius = "8px";
         imageElement.style.display = "block";
@@ -219,7 +220,7 @@ chatForm.addEventListener("submit", async function(event) {
             formData.append("image", file);
 
             const uploadResponse = await fetch(
-                `http://localhost:3000/conversations/${supportConversationId}/upload-image`,
+                 `https://recovertrust-production.up.railway.app/conversations/${supportConversationId}/upload-image`, 
                 {
                     method: "POST",
                     headers: {
