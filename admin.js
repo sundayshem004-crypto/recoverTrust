@@ -146,6 +146,21 @@ async function openConversation(conversation) {
 }
 
 loadConversations();
+console.log("Admin token:", token);
+
+fetch("https://recovertrust-production.up.railway.app/admin/conversations", {
+    headers: {
+        Authorization: `Bearer ${token}`
+    }
+})
+.then(response => response.json())
+.then(data => {
+   console.log(
+    "FULL CONVERSATION:",
+    JSON.stringify(data.conversations[0], null, 2)
+);
+})
+.catch(error => console.error("Conversation check:", error));
 
 function displayAdminMessage(message) {
     const messageElement = document.createElement("div");

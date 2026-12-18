@@ -46,22 +46,40 @@ loginForm.addEventListener("submit", async function(event) {
         });
 
         const data = await response.json();
+        console.log("Logged-in user:", data.user);
 
         if (!response.ok) {
             throw new Error(data.message || "Error al iniciar sesión");
         }
 
-        // Save authentication token
-        localStorage.setItem("token", data.token);
+       // Clear previous admin session
+         localStorage.removeItem("adminToken");
+         localStorage.removeItem("adminUser");
 
-        // Save user information
-        localStorage.setItem("user", JSON.stringify(data.user));
+         // Save authentication
+         localStorage.setItem("token", data.token);
+         localStorage.setItem("user", JSON.stringify(data.user));
 
-        loginMessage.style.color = "green";
-        loginMessage.textContent = "¡Inicio de sesión exitoso!";
+         loginMessage.style.color = "green";
+         loginMessage.textContent = "¡Inicio de sesión exitoso!";
 
-        // Redirect to dashboard
-        window.location.href = "dashboard.html";
+         // Redirect based on role
+         if (data.user.role === "admin") {
+
+       localStorage.setItem("adminToken", data.token);
+       localStorage.setItem("adminUser", JSON.stringify(data.user));
+
+       window.location.href = "admin.html";
+
+       } else if (data.user.role === "representative") {
+
+        window.location.href = "representative-dashboard.html";
+
+       } else {
+
+       window.location.href = "dashboard.html";
+
+       }
 
     } catch (error) {
 
