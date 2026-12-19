@@ -1,3 +1,9 @@
+window.addEventListener("error", function(event) {
+    alert(
+        "JavaScript error: " + event.message +
+        "\nLine: " + event.lineno
+    );
+});
 
 const token = localStorage.getItem ("token");
 
