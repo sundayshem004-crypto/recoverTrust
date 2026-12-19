@@ -1,5 +1,4 @@
 
-alert("recover wok")
 const token = localStorage.getItem ("token");
 
 const socket = io("https://recovertrust-production.up.railway.app", {
