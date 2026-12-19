@@ -287,9 +287,9 @@ logoutButton.addEventListener("click", function() {
 
 });
 
-clientAttachImage.addEventListener("click", function() {
-    clientChatImage.click();
-});
+// clientAttachImage.addEventListener("click", function() {
+//     clientChatImage.click();
+// });
 
 clientImagePreview.textContent = "Chat JavaScript is active";
 
