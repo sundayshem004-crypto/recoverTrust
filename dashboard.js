@@ -121,6 +121,11 @@ const chatWindow = document.getElementById("chat-window");
 const messageContent = document.querySelector(".message-content");
 const backButton = document.getElementById("back-to-messages");
 
+const clientAttachImage = document.getElementById("client-attach-image");
+const clientChatImage = document.getElementById("client-chat-image");
+const clientImagePreview = document.getElementById("client-image-preview");
+
+
 conversationItem.addEventListener("click", function() {
     conversationItem.style.display = "none";
     chatWindow.style.display = "block";
@@ -282,18 +287,15 @@ logoutButton.addEventListener("click", function() {
 
 });
 
-const clientAttachImage = document.getElementById("client-attach-image");
-const clientChatImage = document.getElementById("client-chat-image");
-
 clientAttachImage.addEventListener("click", function() {
     clientChatImage.click();
 });
 
-const clientImagePreview = document.getElementById("client-image-preview");
 clientImagePreview.textContent = "Chat JavaScript is active";
 
-clientChatImage.addEventListener("change", function(event) {
+const clientImagePreview = document.getElementById("client-image-preview");
 
+clientChatImage.addEventListener("change", function(event) {
     const file = event.target.files[0];
 
     if (!file) {
@@ -301,7 +303,17 @@ clientChatImage.addEventListener("change", function(event) {
         return;
     }
 
-    clientImagePreview.textContent =
-        "Selected: " + file.name + " (" + file.type + ")";
+    // Show actual thumbnail preview + file size
+    clientImagePreview.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    img.style.maxWidth = "120px";
+    img.style.borderRadius = "8px";
+    img.style.display = "block";
 
+    const label = document.createElement("small");
+    label.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+
+    clientImagePreview.appendChild(img);
+    clientImagePreview.appendChild(label);
 });
