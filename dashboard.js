@@ -284,6 +284,7 @@ clientAttachImage.addEventListener("click", function() {
 });
 
 const clientImagePreview = document.getElementById("client-image-preview");
+clientImagePreview.textContent = "Chat JavaScript is active";
 
 clientChatImage.addEventListener("change", function(event) {
 
