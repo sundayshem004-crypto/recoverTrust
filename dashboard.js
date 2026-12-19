@@ -301,8 +301,5 @@ clientChatImage.addEventListener("change", function(event) {
         clientImagePreview.textContent = "No image selected";
         return;
     }
-
-    clientImagePreview.textContent =
-        "Selected: " + file.name + " (" + file.type + ")";
-
+alert("Image detected: " + file.name + "\nType: " + file.type);
 });
