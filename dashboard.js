@@ -287,14 +287,13 @@ const clientImagePreview = document.getElementById("client-image-preview");
 
 clientChatImage.addEventListener("change", function(event) {
 
-    console.log("Image input changed.");
-
     const file = event.target.files[0];
 
-    if (!file) {
-        console.log("No file selected.");
-        return;
-    }
+    clientImagePreview.textContent = file
+        ? "File selected: " + file.name
+        : "No file selected.";
+
+    if (!file) return;
 
     console.log("File name:", file.name);
     console.log("File type:", file.type);
