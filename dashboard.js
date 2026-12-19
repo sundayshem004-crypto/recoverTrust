@@ -285,35 +285,43 @@ clientAttachImage.addEventListener("click", function() {
 
 const clientImagePreview = document.getElementById("client-image-preview");
 
-clientChatImage.addEventListener("change", function() {
+clientChatImage.addEventListener("change", function(event) {
 
     console.log("Image input changed.");
 
-    const file = clientChatImage.files[0];
-
-    console.log("Selected file:", file);
+    const file = event.target.files[0];
 
     if (!file) {
-        console.log("No image selected.");
+        console.log("No file selected.");
         return;
     }
 
-    if (!file.type.startsWith("image/")) {
-        alert("Please select an image.");
-        clientChatImage.value = "";
-        return;
-    }
+    console.log("File name:", file.name);
+    console.log("File type:", file.type);
+    console.log("File size:", file.size);
 
-    const image = document.createElement("img");
+    const reader = new FileReader();
 
-    image.src = URL.createObjectURL(file);
-    image.style.width = "100px";
-    image.style.height = "100px";
-    image.style.objectFit = "cover";
-    image.style.borderRadius = "8px";
+    reader.onload = function(e) {
 
-    clientImagePreview.replaceChildren(image);
+        const image = document.createElement("img");
 
-    console.log("Image preview created.");
+        image.src = e.target.result;
+        image.style.width = "100px";
+        image.style.height = "100px";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "8px";
+
+        clientImagePreview.replaceChildren(image);
+
+        console.log("Image preview created successfully.");
+
+    };
+
+    reader.onerror = function() {
+        console.error("Could not read selected image.");
+    };
+
+    reader.readAsDataURL(file);
 
 });
