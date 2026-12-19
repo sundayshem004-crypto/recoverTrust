@@ -293,9 +293,8 @@ clientAttachImage.addEventListener("click", function() {
 
 clientImagePreview.textContent = "Chat JavaScript is active";
 
-const clientImagePreview = document.getElementById("client-image-preview");
-
 clientChatImage.addEventListener("change", function(event) {
+
     const file = event.target.files[0];
 
     if (!file) {
@@ -303,17 +302,7 @@ clientChatImage.addEventListener("change", function(event) {
         return;
     }
 
-    // Show actual thumbnail preview + file size
-    clientImagePreview.innerHTML = "";
-    const img = document.createElement("img");
-    img.src = URL.createObjectURL(file);
-    img.style.maxWidth = "120px";
-    img.style.borderRadius = "8px";
-    img.style.display = "block";
+    clientImagePreview.textContent =
+        "Selected: " + file.name + " (" + file.type + ")";
 
-    const label = document.createElement("small");
-    label.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
-
-    clientImagePreview.appendChild(img);
-    clientImagePreview.appendChild(label);
 });
