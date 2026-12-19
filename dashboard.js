@@ -296,38 +296,12 @@ clientChatImage.addEventListener("change", function(event) {
 
     const file = event.target.files[0];
 
-    clientImagePreview.textContent = file
-        ? "File selected: " + file.name
-        : "No file selected.";
+    if (!file) {
+        clientImagePreview.textContent = "No image selected";
+        return;
+    }
 
-    if (!file) return;
-
-    console.log("File name:", file.name);
-    console.log("File type:", file.type);
-    console.log("File size:", file.size);
-
-    const reader = new FileReader();
-
-    reader.onload = function(e) {
-
-        const image = document.createElement("img");
-
-        image.src = e.target.result;
-        image.style.width = "100px";
-        image.style.height = "100px";
-        image.style.objectFit = "cover";
-        image.style.borderRadius = "8px";
-
-        clientImagePreview.replaceChildren(image);
-
-        console.log("Image preview created successfully.");
-
-    };
-
-    reader.onerror = function() {
-        console.error("Could not read selected image.");
-    };
-
-    reader.readAsDataURL(file);
+    clientImagePreview.textContent =
+        "Selected: " + file.name + " (" + file.type + ")";
 
 });
