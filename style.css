@@ -996,6 +996,19 @@ body{
     font-weight: bold;
     color: #ffffff;
 }
+#client-attach-image {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #1746a2;
+    color: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
 
 /* MOBILE */
 
