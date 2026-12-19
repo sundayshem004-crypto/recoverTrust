@@ -286,9 +286,17 @@ clientAttachImage.addEventListener("click", function() {
 const clientImagePreview = document.getElementById("client-image-preview");
 
 clientChatImage.addEventListener("change", function() {
+
+    console.log("Image input changed.");
+
     const file = clientChatImage.files[0];
 
-    if (!file) return;
+    console.log("Selected file:", file);
+
+    if (!file) {
+        console.log("No image selected.");
+        return;
+    }
 
     if (!file.type.startsWith("image/")) {
         alert("Please select an image.");
@@ -305,9 +313,7 @@ clientChatImage.addEventListener("change", function() {
     image.style.borderRadius = "8px";
 
     clientImagePreview.replaceChildren(image);
-});
 
-clientImagePreview.addEventListener("click", function() {
-    clientChatImage.value = "";
-    clientImagePreview.innerHTML = "";
+    console.log("Image preview created.");
+
 });
