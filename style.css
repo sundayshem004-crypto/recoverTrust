@@ -1008,6 +1008,15 @@ body{
     border-radius: 50%;
     cursor: pointer;
     font-size: 18px;
+
+}
+
+#client-image-preview {
+    display: block;
+    min-height: 30px;
+    padding: 10px;
+    color: #1746a2;
+    font-size: 13px;
 }
 
 /* MOBILE */
