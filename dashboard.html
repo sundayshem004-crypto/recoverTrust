@@ -129,15 +129,12 @@
 
 <form id="chat-form" >
 
-    <input
-        type="file"
-        id="client-chat-image"
-        accept="image/jpeg, image/png, image/webp"
-        style="display: block; width: 100%;"
-        onchange="alert('File selected: ' 
-            + this.files[0].name
-        )"
-    >
+   <input
+    type="file"
+    id="client-chat-image"
+    accept="image/jpeg, image/png, image/webp"
+    onchange="document.getElementById('client-image-preview').textContent = this.files.length ? 'File detected: ' + this.files[0].name : 'No file detected';"
+>
 
     <label for="client-chat-image" id="client-attach-image" title="Adjuntar foto" >
         <i class="fas fa-image"></i>
