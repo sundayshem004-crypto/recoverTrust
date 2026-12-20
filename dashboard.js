@@ -293,13 +293,21 @@ logoutButton.addEventListener("click", function() {
 
 clientImagePreview.textContent = "Chat JavaScript is active";
 
-clientChatImage.addEventListener("change", function(event) {
+clientChatImage.addEventListener("change", function() {
 
-    const file = event.target.files[0];
+    const file = this.files[0];
 
-    if (!file) {
-        clientImagePreview.textContent = "No image selected";
-        return;
-    }
-alert("Image detected: " + file.name + "\nType: " + file.type);
+    if (!file) return;
+
+    clientImagePreview.innerHTML = "";
+
+    const image = document.createElement("img");
+
+    image.src = URL.createObjectURL(file);
+    image.style.width = "150px";
+    image.style.height = "150px";
+    image.style.objectFit = "cover";
+    image.style.borderRadius = "10px";
+
+    clientImagePreview.appendChild(image);
 });

@@ -129,11 +129,11 @@
 
 <form id="chat-form" >
 
-   <input
+  <input
     type="file"
     id="client-chat-image"
     accept="image/jpeg, image/png, image/webp"
-    onchange="document.getElementById('client-image-preview').textContent = this.files.length ? 'File detected: ' + this.files[0].name : 'No file detected';"
+    class="visually-hidden"
 >
 
     <label for="client-chat-image" id="client-attach-image" title="Adjuntar foto" >
