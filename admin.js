@@ -183,17 +183,19 @@ function displayAdminMessage(message) {
     messageElement.appendChild(textElement);
 }
 
-if (message.image && message.image.startsWith("/upload/chat/")) {
+if (message.image) {
     const imageElement = document.createElement("img");
 
-    imageElement.src = `https://recovertrust-production.up.railway.app${message.image}`;
+    imageElement.src = message.image.startsWith("http")
+        ? message.image
+        : `https://recovertrust-production.up.railway.app${message.image}`;
+
     imageElement.alt = "Chat attachment";
     imageElement.style.maxWidth = "200px";
     imageElement.style.borderRadius = "8px";
     imageElement.style.display = "block";
 
     messageElement.appendChild(imageElement);
-}
     timeElement.textContent = new Date(message.createdAt)
         .toLocaleTimeString("en-US", {
             hour: "2-digit",
@@ -203,7 +205,7 @@ if (message.image && message.image.startsWith("/upload/chat/")) {
     messageElement.appendChild(timeElement);
     chatMessages.appendChild(messageElement);
 }
-
+}
 // ===============================
 // SEND AND RECEIVE ADMIN MESSAGES
 // ===============================

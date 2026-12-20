@@ -173,39 +173,42 @@ function receiveMessage(message) {
         textElement.textContent = message.text;
         messageElement.appendChild(textElement);
     }
+if (message.image) {
+    const imageElement = document.createElement("img");
 
-    if (message.image && message.image.startsWith("/upload/chat/")) {
-        const imageElement = document.createElement("img");
+    imageElement.src = message.image.startsWith("http")
+        ? message.image
+        : `https://recovertrust-production.up.railway.app${message.image}`;
 
-        imageElement.src = `https://recovertrust-production.up.railway.app${message.image}`;
-        imageElement.style.maxWidth = "200px";
-        imageElement.style.borderRadius = "8px";
-        imageElement.style.display = "block";
+    imageElement.style.maxWidth = "200px";
+    imageElement.style.borderRadius = "8px";
+    imageElement.style.display = "block";
 
-        messageElement.appendChild(imageElement);
-    }
-
-    timeElement.textContent = new Date(message.createdAt)
-        .toLocaleTimeString("es-ES", {
-            hour: "2-digit",
-            minute: "2-digit"
-        });
-
-    messageElement.appendChild(timeElement);
-    chatMessages.appendChild(messageElement);
-
-    conversationPreview.textContent =
-        message.text || (message.image ? "Imagen adjunta" : "");
-
-    conversationTime.textContent = "Ahora";
-
-    if (!isSent && chatWindow.style.display !== "block") {
-        unreadMessage.style.display = "block";
-        notificationDot.style.display = "block";
-    }
-
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    messageElement.appendChild(imageElement);
 }
+
+timeElement.textContent = new Date(message.createdAt)
+    .toLocaleTimeString("es-ES", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+messageElement.appendChild(timeElement);
+chatMessages.appendChild(messageElement);
+
+conversationPreview.textContent =
+    message.text || (message.image ? "Imagen adjunta" : "");
+
+conversationTime.textContent = "Ahora";
+
+if (!isSent && chatWindow.style.display !== "block") {
+    unreadMessage.style.display = "block";
+    notificationDot.style.display = "block";
+}
+
+chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
 // Receive messages from the server
 socket.on("newMessage", function(message) {
     console.log("CLIENT RECEIVED:", message);
