@@ -297,7 +297,10 @@ clientChatImage.addEventListener("change", function() {
 
     const file = this.files[0];
 
-    if (!file) return;
+    if (!file) {
+    clientImagePreview.textContent = "No image selected";
+    return;
+}
 
     clientImagePreview.innerHTML = "";
 
