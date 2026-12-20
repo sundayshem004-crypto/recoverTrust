@@ -48,6 +48,17 @@ console.log("Report file exists:", require("fs").existsSync(path.join(__dirname,
 
 app.use("/upload", express.static(path.join(__dirname, "upload")));
 
+app.get("/check-uploads", (req, res) => {
+    const fs = require("fs");
+
+    const folder = path.join(__dirname, "upload", "chat");
+
+    res.json({
+        folderExists: fs.existsSync(folder),
+        files: fs.existsSync(folder) ? fs.readdirSync(folder) : []
+    });
+});
+
 app.get("/", (req, res) => {
     res.send("RecoverTrust server is running!");
 });
