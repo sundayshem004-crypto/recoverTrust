@@ -132,7 +132,11 @@
     <input
         type="file"
         id="client-chat-image"
-        accept="image/jpeg, image/png, image/web"
+        accept="image/jpeg, image/png, image/webp"
+        class="visually-hidden"
+        onchange="alert('File selected: ' 
+            + this.files[0].name
+        )"
     >
 
     <label for="client-chat-image" id="client-attach-image" title="Adjuntar foto" >
