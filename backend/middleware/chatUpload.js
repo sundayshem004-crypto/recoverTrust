@@ -16,4 +16,4 @@ const chatUpload = multer({
     }
 });
 
-module.exports = chatUpload;
+module.exports = chatUpload; 
