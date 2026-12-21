@@ -138,11 +138,13 @@ async function openConversation(conversation) {
         return;
     }
 
-    data.messages.forEach(message => {
-        displayAdminMessage(message);
-    });
+   data.messages.forEach(message => {
+    displayAdminMessage(message);
+});
 
+requestAnimationFrame(() => {
     chatMessages.scrollTop = chatMessages.scrollHeight;
+});
 }
 
 loadConversations();
@@ -178,24 +180,26 @@ function displayAdminMessage(message) {
     );
 
     if (message.text) {
-    const textElement = document.createElement("p");
-    textElement.textContent = message.text;
-    messageElement.appendChild(textElement);
-}
+        const textElement = document.createElement("p");
+        textElement.textContent = message.text;
+        messageElement.appendChild(textElement);
+    }
 
-if (message.image) {
-    const imageElement = document.createElement("img");
+    if (message.image) {
+        const imageElement = document.createElement("img");
 
-    imageElement.src = message.image.startsWith("http")
-        ? message.image
-        : `https://recovertrust-production.up.railway.app${message.image}`;
+        imageElement.src = message.image.startsWith("http")
+            ? message.image
+            : `https://recovertrust-production.up.railway.app${message.image}`;
 
-    imageElement.alt = "Chat attachment";
-    imageElement.style.maxWidth = "200px";
-    imageElement.style.borderRadius = "8px";
-    imageElement.style.display = "block";
+        imageElement.alt = "Chat attachment";
+        imageElement.style.maxWidth = "200px";
+        imageElement.style.borderRadius = "8px";
+        imageElement.style.display = "block";
 
-    messageElement.appendChild(imageElement);
+        messageElement.appendChild(imageElement);
+    }
+
     timeElement.textContent = new Date(message.createdAt)
         .toLocaleTimeString("en-US", {
             hour: "2-digit",
@@ -204,7 +208,8 @@ if (message.image) {
 
     messageElement.appendChild(timeElement);
     chatMessages.appendChild(messageElement);
-}
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 // ===============================
 // SEND AND RECEIVE ADMIN MESSAGES

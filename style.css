@@ -1196,14 +1196,17 @@ body{
 }
 
 .chat-messages {
-    min-height: 300px;
-    max-height: 400px;
+    height: 400px;
+    min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 12px;
     background: #f9fafc;
+    align-items: stretch;
+    justify-content: flex-start;
 }
 
 .received-message,

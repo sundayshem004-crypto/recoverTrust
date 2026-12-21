@@ -129,6 +129,9 @@ const clientImagePreview = document.getElementById("client-image-preview");
 conversationItem.addEventListener("click", function() {
     conversationItem.style.display = "none";
     chatWindow.style.display = "block";
+    requestAnimationFrame(() => {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+});
 
     // Reset unread count
     messageCount.textContent = "0 nuevos";
@@ -151,6 +154,18 @@ const conversationTime = document.querySelector(".conversation-details small");
 const unreadMessage = document.querySelector(".unread-message");
 const messageCount = document.getElementById("message-count")
 
+function scrollChatToBottom() {
+
+    requestAnimationFrame(() => {
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        requestAnimationFrame(() => {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        });
+
+    });
+}
 loadSupportConversation();
 
 function receiveMessage(message) {
@@ -184,16 +199,12 @@ if (message.image) {
     imageElement.style.borderRadius = "8px";
     imageElement.style.display = "block";
 
+    imageElement.addEventListener("load", scrollChatToBottom);
+
     messageElement.appendChild(imageElement);
 }
-
-timeElement.textContent = new Date(message.createdAt)
-    .toLocaleTimeString("es-ES", {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
-
 messageElement.appendChild(timeElement);
+
 chatMessages.appendChild(messageElement);
 
 conversationPreview.textContent =
@@ -206,7 +217,7 @@ if (!isSent && chatWindow.style.display !== "block") {
     notificationDot.style.display = "block";
 }
 
-chatMessages.scrollTop = chatMessages.scrollHeight;
+scrollChatToBottom();
 }
 
 // Receive messages from the server
@@ -245,6 +256,8 @@ chatForm.addEventListener("submit", async function(event) {
             );
 
             const uploadData = await uploadResponse.json();
+            console.log("Upload status:", uploadResponse.status);
+console.log("Upload response:", uploadData);
 
             if (!uploadResponse.ok) {
                 throw new Error(
