@@ -293,6 +293,8 @@ console.log("Upload response:", uploadData);
     }
 });
 
+const logoutButton = document.getElementById("logoutButton")
+
 logoutButton.addEventListener("click", function() {
 
     const confirmLogout = confirm("¿Estás seguro de que quieres cerrar sesión?");
