@@ -31,16 +31,6 @@ const cors = require("cors")
 
 const jwt = require("jsonwebtoken");
 
-const crypto = require("crypto")
-const nodemailer = require("nodemailer");
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
-
 const app = express();
 
 app.use(cors());
@@ -91,7 +81,7 @@ const startServer = async () => {
 console.log("Report collection:", Report.collection.name);
 console.log("MongoDB host:", mongoose.connection.host);
 
-  app.post("/register", async (req, res) => {
+ app.post("/register", async (req, res) => {
     try {
         const { fullName, email, password } = req.body;
 
@@ -130,22 +120,15 @@ console.log("MongoDB host:", mongoose.connection.host);
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Generate email verification token
-        const verificationToken = crypto.randomBytes(32).toString("hex");
-
         const newUser = new User({
             fullName: cleanName,
             email: cleanEmail,
             password: hashedPassword,
-            role: "client",
-            isVerified: false,
-            verificationToken,
-            verificationTokenExpires: Date.now() + 24 * 60 * 60 * 1000
+            role: "client"
         });
 
         await newUser.save();
 
-        // Generate automatic login token
         const token = jwt.sign(
             {
                 userId: newUser._id,
@@ -155,36 +138,8 @@ console.log("MongoDB host:", mongoose.connection.host);
             { expiresIn: "7d" }
         );
 
-        // Send verification email
-        let verificationEmailSent = false;
-
-        try {
-            const verificationLink =
-                `${process.env.BACKEND_URL}/verify-email?token=${verificationToken}`;
-
-            await transporter.sendMail({
-                from: process.env.EMAIL_USER,
-                to: newUser.email,
-                subject: "Verify your RecoverTrust email",
-                html: `
-                    <h2>Welcome to RecoverTrust, ${newUser.fullName}!</h2>
-                    <p>Please verify your email address by clicking below:</p>
-                    <a href="${verificationLink}">
-                        Verify My Email
-                    </a>
-                    <p>This link expires in 24 hours.</p>
-                `
-            });
-
-            verificationEmailSent = true;
-
-        } catch (emailError) {
-            console.error("Verification email error:", emailError);
-        }
-
         res.status(201).json({
             message: "Registration successful",
-            verificationEmailSent,
             token,
             user: {
                 id: newUser._id,
@@ -277,32 +232,6 @@ app.get(
     }
 );
 
-app.get("/verify-email", async (req, res) => {
-    try {
-        const token = req.query.token;
-
-        const user = await User.findOne({
-            verificationToken: token,
-            verificationTokenExpires: { $gt: Date.now() }
-        });
-
-        if  (!user) {
-            return res.status(400).send("Invalid or expired verification link.");
-        }
-
-        user.isVerified = true;
-        user.verificationToken = null;
-        user.verificationTokenExpires = null;
-
-        await user.save();
-
-        res.send("Your RecoverTrust email has been verified successfully!");
-
-    } catch (error) {
-        console.error("Email verification error:", error);
-        res.status(500).send("Email verification failed. Please try again.");
-    }
-});
 
 console.log("Reports route registered");
 

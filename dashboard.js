@@ -6,6 +6,9 @@ window.addEventListener("error", function(event) {
 });
 
 const token = localStorage.getItem ("token");
+if (!token) {
+    window.location.href = "login.html";
+}
 
 const socket = io("https://recovertrust-production.up.railway.app", {
     auth: {
@@ -290,14 +293,14 @@ console.log("Upload response:", uploadData);
     }
 });
 
-
-const logoutButton = document.querySelector(".logout-icon");
-
 logoutButton.addEventListener("click", function() {
 
     const confirmLogout = confirm("¿Estás seguro de que quieres cerrar sesión?");
 
     if (confirmLogout) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+
         window.location.href = "login.html";
     }
 

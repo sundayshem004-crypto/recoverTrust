@@ -21,21 +21,8 @@ const userSchema = new mongoose.Schema({
     type: String,
     enum: ["client", "admin", "representative"],
     default: "client"
-},
-
-    isVerified: {
-    type: Boolean,
-    default: false
-    },
-
-    verificationToken: {
-    type: String,
-    default: null
-},
-verificationTokenExpires: {
-    type: Date,
-    default: null
 }
+
 });
 
 const User = mongoose.model("User", userSchema);
