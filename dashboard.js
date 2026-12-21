@@ -314,19 +314,29 @@ clientChatImage.addEventListener("change", function() {
     const file = this.files[0];
 
     if (!file) {
-    clientImagePreview.textContent = "No image selected";
-    return;
-}
+        clientImagePreview.textContent = "";
+        return;
+    }
 
-    clientImagePreview.innerHTML = "";
+    clientImagePreview.innerHTML = "Loading preview...";
 
     const image = document.createElement("img");
 
-    image.src = URL.createObjectURL(file);
     image.style.width = "150px";
     image.style.height = "150px";
-    image.style.objectFit = "cover";
+    image.style.objectFit = "contain";
     image.style.borderRadius = "10px";
+    image.style.display = "block";
 
-    clientImagePreview.appendChild(image);
+    image.onload = function() {
+        clientImagePreview.innerHTML = "";
+        clientImagePreview.appendChild(image);
+    };
+
+    image.onerror = function() {
+        clientImagePreview.textContent = "Unable to preview this image.";
+    };
+
+    image.src = URL.createObjectURL(file);
+
 });
