@@ -128,6 +128,8 @@ const clientAttachImage = document.getElementById("client-attach-image");
 const clientChatImage = document.getElementById("client-chat-image");
 const clientImagePreview = document.getElementById("client-image-preview");
 
+let compressedChatImage = null;
+
 
 conversationItem.addEventListener("click", function() {
     conversationItem.style.display = "none";
@@ -156,6 +158,67 @@ const conversationPreview = document.querySelector(".conversation-details p");
 const conversationTime = document.querySelector(".conversation-details small");
 const unreadMessage = document.querySelector(".unread-message");
 const messageCount = document.getElementById("message-count")
+
+
+
+function compressChatImage(file) {
+    return new Promise((resolve, reject) => {
+        const image = new Image();
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+            image.src = event.target.result;
+        };
+
+        reader.onerror = () => reject(new Error("Unable to read image."));
+
+        image.onload = function() {
+            const canvas = document.createElement("canvas");
+
+            const maxWidth = 1200;
+            const maxHeight = 1200;
+
+            let width = image.width;
+            let height = image.height;
+
+            const ratio = Math.min(
+                maxWidth / width,
+                maxHeight / height,
+                1
+            );
+
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const context = canvas.getContext("2d");
+            context.drawImage(image, 0, 0, width, height);
+
+            canvas.toBlob(
+                blob => {
+                    if (!blob) {
+                        reject(new Error("Image compression failed."));
+                        return;
+                    }
+
+                    resolve(new File(
+                        [blob],
+                        "recovertrust-image.jpg",
+                        { type: "image/jpeg" }
+                    ));
+                },
+                "image/jpeg",
+                0.75
+            );
+        };
+
+        image.onerror = () => reject(new Error("Unable to load image."));
+
+        reader.readAsDataURL(file);
+    });
+}
 
 function scrollChatToBottom() {
 
@@ -235,7 +298,7 @@ chatForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const message = chatInput.value.trim();
-    const file = clientChatImage.files[0];
+    const file = compressedChatImage;
 
     if (!supportConversationId) return;
     if (!message && !file) return;
@@ -286,6 +349,7 @@ console.log("Upload response:", uploadData);
             chatInput.value = "";
             clientChatImage.value = "";
             clientImagePreview.innerHTML = "";
+            compressedChatImage = null;
         });
 
     } catch (error) {
@@ -314,34 +378,51 @@ logoutButton.addEventListener("click", function() {
 
 clientImagePreview.textContent = "Chat JavaScript is active";
 
-clientChatImage.addEventListener("change", function() {
+clientChatImage.addEventListener("change", async function() {
 
     const file = this.files[0];
 
+    compressedChatImage = null;
+
     if (!file) {
-        clientImagePreview.textContent = "";
+        clientImagePreview.innerHTML = "";
         return;
     }
 
-    clientImagePreview.innerHTML = "Loading preview...";
+    if (!file.type.startsWith("image/")) {
+        clientImagePreview.textContent = "Please select an image.";
+        this.value = "";
+        return;
+    }
 
-    const image = document.createElement("img");
+    clientImagePreview.textContent = "Preparing image...";
 
-    image.style.width = "150px";
-    image.style.height = "150px";
-    image.style.objectFit = "contain";
-    image.style.borderRadius = "10px";
-    image.style.display = "block";
+    try {
+        compressedChatImage = await compressChatImage(file);
 
-    image.onload = function() {
-        clientImagePreview.innerHTML = "";
-        clientImagePreview.appendChild(image);
-    };
+        const image = document.createElement("img");
 
-    image.onerror = function() {
-        clientImagePreview.textContent = "Unable to preview this image.";
-    };
+        image.src = URL.createObjectURL(compressedChatImage);
 
-    image.src = URL.createObjectURL(file);
+        image.style.width = "150px";
+        image.style.height = "150px";
+        image.style.objectFit = "contain";
+        image.style.borderRadius = "10px";
+        image.style.display = "block";
+
+        image.onload = function() {
+            clientImagePreview.innerHTML = "";
+            clientImagePreview.appendChild(image);
+        };
+
+        image.onerror = function() {
+            clientImagePreview.textContent = "Unable to preview image.";
+        };
+
+    } catch (error) {
+        console.error("Image preparation error:", error);
+        clientImagePreview.textContent = "Could not prepare image.";
+        compressedChatImage = null;
+    }
 
 });
