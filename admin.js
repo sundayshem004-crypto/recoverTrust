@@ -211,6 +211,41 @@ function displayAdminMessage(message) {
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
+
+async function compressAdminImage(file) {
+    const image = await createImageBitmap(file);
+
+    const canvas = document.createElement("canvas");
+
+    const maxWidth = 1280;
+    const scale = Math.min(1, maxWidth / image.width);
+
+    canvas.width = image.width * scale;
+    canvas.height = image.height * scale;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    image.close();
+
+    return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+            if (!blob) {
+                reject(new Error("Image compression failed."));
+                return;
+            }
+
+            resolve(new File(
+                [blob],
+                "recovertrust-image.jpg",
+                { type: "image/jpeg" }
+            ));
+        }, "image/jpeg", 0.75);
+    });
+}
+
+
 // ===============================
 // SEND AND RECEIVE ADMIN MESSAGES
 // ===============================
@@ -240,10 +275,12 @@ chatForm.addEventListener("submit", async function(event) {
     let imagePath = null;
 
     try {
-        if (file) {
-            const formData = new FormData();
-            formData.append("image", file);
+       if (file) {
+    const compressedFile = await compressAdminImage(file);
 
+    const formData = new FormData();
+    formData.append("image", compressedFile);
+    
            const uploadResponse = await fetch(
                   `https://recovertrust-production.up.railway.app/conversations/${selectedConversation._id}/upload-image`,
                 {
