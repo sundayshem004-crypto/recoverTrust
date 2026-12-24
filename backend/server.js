@@ -8,6 +8,28 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
+
+const uploadToCloudinary = (file) => {
+    return new Promise((resolve, reject) => {
+
+        const stream = cloudinary.uploader.upload_stream(
+            {
+                folder: "recovertrust/reports",
+                resource_type: "auto"
+            },
+            (error, result) => {
+                if (error) {
+                    return reject(error);
+                }
+
+                resolve(result);
+            }
+        );
+
+        stream.end(file.buffer);
+    });
+};
+
 const connectDB = require("./config/db");
 const User = require("./models/userModel");
 
@@ -285,11 +307,18 @@ async (req, res) => {
             });
         }
 
-        const evidenceFiles = (req.files || []).map(file => ({
+       const evidenceFiles = await Promise.all(
+    (req.files || []).map(async (file) => {
+
+        const result = await uploadToCloudinary(file);
+
+        return {
             fileName: file.originalname,
             fileType: file.mimetype,
-            path: `/upload/${file.filename}`
-        }));
+            path: result.secure_url
+        };
+    })
+);
 
         const newReport = new Report({
             user: req.userId,
