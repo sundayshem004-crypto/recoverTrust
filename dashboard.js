@@ -426,3 +426,99 @@ clientChatImage.addEventListener("change", async function() {
     }
 
 });
+async function registerPushNotifications() {
+    if (!("serviceWorker" in navigator)) {
+        console.log("Service Workers are not supported.");
+        return;
+    }
+
+    if (!("PushManager" in window)) {
+        console.log("Push notifications are not supported.");
+        return;
+    }
+
+    try {
+        const registration = await navigator.serviceWorker.register(
+            "/service-worker.js"
+        );
+
+        console.log("Service Worker registered:", registration.scope);
+
+    } catch (error) {
+        console.error("Push notification setup error:", error);
+    }
+}
+const VAPID_PUBLIC_KEY = "BAwOXrbojVg1QU3rPZzx6OqWY5rGwDSluXqRkd2BfyNYd7VGLcv_wBry8cqf57XZs8r3VBlPMQSXL1s4yhQRVio";
+
+registerPushNotifications();
+
+function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - base64String.length % 4) % 4);
+
+    const base64 = (base64String + padding)
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+    const rawData = window.atob(base64);
+
+    return Uint8Array.from(
+        [...rawData].map(char => char.charCodeAt(0))
+    );
+}
+
+
+const enablePushBtn = document.getElementById("enable-push-btn");
+
+enablePushBtn.addEventListener("click", async function() {
+
+    try {
+        if (!("Notification" in window)) {
+            throw new Error("Notifications are not supported.");
+        }
+
+        const permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            throw new Error("Notification permission was not granted.");
+        }
+
+        const registration = await navigator.serviceWorker.ready;
+
+        let subscription = await registration.pushManager.getSubscription();
+
+        if (!subscription) {
+            subscription = await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+            });
+        }
+
+        const response = await fetch(
+            "https://recovertrust-production.up.railway.app/subscribe",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify(subscription)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Subscription failed.");
+        }
+
+        enablePushBtn.textContent = "Notificaciones activadas";
+
+        console.log("Push subscription successful:", data.message);
+
+    } catch (error) {
+        console.error("Push notification error:", error);
+        enablePushBtn.textContent = "Error - Inténtalo de nuevo";
+    }
+
+});
+

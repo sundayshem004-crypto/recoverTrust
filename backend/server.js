@@ -2,11 +2,19 @@ require("dotenv").config();
 const bcrypt = require("bcrypt");
 const cloudinary = require("cloudinary").v2;
 
+const webpush = require("web-push");
+
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET
 });
+
+webpush.setVapidDetails(
+    "mailto:sundayshem004@gmail.com",
+    process.env.VAPID_PUBLIC_KEY,
+    process.env.VAPID_PRIVATE_KEY
+);
 
 
 const uploadToCloudinary = (file) => {
@@ -86,6 +94,37 @@ app.get("/report.html", (req, res) => {
     res.sendFile(path.join(__dirname, "..", "report.html"));
 });
 
+app.post("/subscribe", authMiddleware, async (req, res) => {
+    try {
+        const subscription = req.body;
+
+        if (!subscription.endpoint || !subscription.keys) {
+            return res.status(400).json({
+                message: "Invalid push subscription."
+            });
+        }
+
+        const existingSubscription = req.user.pushSubscriptions.find(
+            sub => sub.endpoint === subscription.endpoint
+        );
+
+        if (!existingSubscription) {
+            req.user.pushSubscriptions.push(subscription);
+            await req.user.save();
+        }
+
+        res.status(200).json({
+            message: "Push notification subscription successful."
+        });
+
+    } catch (error) {
+        console.error("Push subscription error:", error);
+
+        res.status(500).json({
+            message: "Could not save push subscription."
+        });
+    }
+});
 
  app.post("/test", (req, res) => {
     console.log(req.body);
@@ -870,6 +909,64 @@ io.on("connection", (socket) => {
 
             const populatedMessage = await Message.findById(message._id)
                 .populate("sender", "fullName role");
+
+                // SEND PUSH NOTIFICATIONS
+try {
+    let recipients = [];
+
+    if (isClient) {
+        const recipientQuery = [{ role: "admin" }];
+
+        if (conversation.assignedRepresentative) {
+            recipientQuery.push({
+                _id: conversation.assignedRepresentative
+            });
+        }
+
+        recipients = await User.find({
+            $or: recipientQuery
+        });
+
+    } else {
+        const client = await User.findById(conversation.client);
+
+        if (client) {
+            recipients = [client];
+        }
+    }
+
+    const notificationPayload = {
+        title: isClient
+            ? "Nuevo mensaje de RecoverTrust"
+            : "Nuevo mensaje de tu equipo de soporte",
+
+        body: messageText || "Has recibido una imagen.",
+
+        url: isClient ? "/admin.html" : "/dashboard.html"
+    };
+
+    for (const recipient of recipients) {
+        if (!recipient.pushSubscriptions?.length) continue;
+
+        for (const subscription of recipient.pushSubscriptions) {
+            try {
+                await webpush.sendNotification(
+                    subscription,
+                    JSON.stringify(notificationPayload)
+                );
+
+            } catch (pushError) { 
+                console.error(
+                    "Push notification delivery error:",
+                    pushError.statusCode || pushError.message
+                );
+            }
+        }
+    }
+
+} catch (pushError) {
+    console.error("Push notification error:", pushError);
+}
 
             io.to(`conversation:${conversationId}`).emit(
                 "newMessage",

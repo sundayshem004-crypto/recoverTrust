@@ -22,7 +22,8 @@
     "mongoose": "^9.13.2",
     "multer": "^2.5.0",
     "nodemailer": "^10.6.6",
-    "socket.io": "^4.8.4"
+    "socket.io": "^4.8.4",
+    "web-push": "^4.0.0"
   },
   "allowScripts": {
     "bcrypt@6.0.0": true
