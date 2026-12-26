@@ -934,6 +934,11 @@ try {
             recipients = [client];
         }
     }
+    console.log("PUSH RECIPIENTS:", recipients.map(user => ({
+    name: user.fullName,
+    role: user.role,
+    subscriptions: user.pushSubscriptions?.length || 0
+})));
 
     const notificationPayload = {
         title: isClient
