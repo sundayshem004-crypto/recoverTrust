@@ -613,3 +613,77 @@ adminImagePreview.addEventListener("click", function() {
     adminChatImage.value = "";
     adminImagePreview.innerHTML = "";
 });
+
+// ===============================
+// ADMIN PUSH NOTIFICATIONS
+// ===============================
+
+const VAPID_PUBLIC_KEY = "BAwOXrbojVg1QU3rPZzx6OqWY5rGwDSluXqRkd2BfyNYd7VGLcv_wBry8cqf57XZs8r3VBlPMQSXL1s4yhQRVio";
+
+function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - base64String.length % 4) % 4);
+
+    const base64 = (base64String + padding)
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+    const rawData = window.atob(base64);
+
+    return Uint8Array.from(
+        [...rawData].map(char => char.charCodeAt(0))
+    );
+}
+
+const enablePushBtn = document.getElementById("enable-push-btn");
+
+enablePushBtn.addEventListener("click", async function() {
+    try {
+        const permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            throw new Error("Notification permission was not granted.");
+        }
+
+        const registration = await navigator.serviceWorker.register(
+            "/service-worker.js"
+        );
+
+        await navigator.serviceWorker.ready;
+
+        let subscription = await registration.pushManager.getSubscription();
+
+        if (!subscription) {
+            subscription = await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+            });
+        }
+
+        const response = await fetch(
+            "https://recovertrust-production.up.railway.app/subscribe",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${adminToken}`
+                },
+                body: JSON.stringify(subscription)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Subscription failed.");
+        }
+
+        enablePushBtn.textContent = "Notifications Activated";
+
+        console.log("Admin push subscription successful:", data.message);
+
+    } catch (error) {
+        console.error("Admin push notification error:", error);
+
+        enablePushBtn.textContent = "Try Again";
+    }
+});
