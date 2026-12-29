@@ -33,20 +33,31 @@
             </button>
 
             <div id="notification-panel" class="notification-panel">
-    <h3>Notificaciones</h3>
 
-    <div class="notification-list">
-        <div class="notification-item">
-    <p>Tu informe se ha recibido correctamente.</p>
-    <small>Hace unos momentos</small>
-</div>
+                <h3 data-i18n="dashboardNotifications">Notificaciones</h3>
 
-<div class="notification-item">
-    <p>Estamos esperando la revisión de nuestro equipo.</p>
-    <small>Hace 5 minutos</small>
-</div>
-    </div>
-</div>
+                <div class="notification-list">
+
+                    <div class="notification-item">
+                        <p data-i18n="dashboardReportReceived">
+                            Tu informe se ha recibido correctamente.
+                        </p>
+                        <small data-i18n="dashboardJustNow">
+                            Hace unos momentos
+                        </small>
+                    </div>
+
+                    <div class="notification-item">
+                        <p data-i18n="dashboardWaitingReview">
+                            Estamos esperando la revisión de nuestro equipo.
+                        </p>
+                        <small data-i18n="dashboardFiveMinutes">
+                            Hace 5 minutos
+                        </small>
+                    </div>
+
+                </div>
+            </div>
 
             <button type="button" class="header-icon"
                 aria-label="Mi perfil" title="Mi perfil">
@@ -69,9 +80,12 @@
         <!-- WELCOME -->
         <section class="welcome-section">
 
-            <h1>¡Bienvenido, <span id="user-name">Usuario</span>!</h1>
+            <h1>
+                <span data-i18n="dashboardWelcome">¡Bienvenido,</span>
+                <span id="user-name">Usuario</span>!
+            </h1>
 
-            <p>
+            <p data-i18n="dashboardIntro">
                 Estamos aquí para ayudarte.
                 Mantente conectado con nuestro equipo de soporte.
             </p>
@@ -83,80 +97,115 @@
         <section class="user-messages" id="messages">
 
             <div class="messages-heading">
-                <h2>Mensajes</h2>
 
-                <span class="message-count" id="message-count">0 nuevos</span>
+                <h2 data-i18n="dashboardMessages">Mensajes</h2>
+
+                <span class="message-count" id="message-count"
+                    data-i18n="dashboardNewMessages">0 nuevos</span>
+
             </div>
 
             <div class="message-content">
-                   <div class="conversation-item">
-    <div class="conversation-avatar">
-        <i class="fa-solid fa-headset"></i>
-    </div>
 
-    <div class="conversation-details">
-        <h4>Equipo de RecoverTrust</h4>
-        <p>Bienvenido a RecoverTrust. Estamos aquí para ayudarte.</p>
-        <small>Hace unos momentos</small>
-    </div>
+                <div class="conversation-item">
 
-    <span class="unread-message"></span>
+                    <div class="conversation-avatar">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
 
-                    
+                    <div class="conversation-details">
+
+                        <h4 data-i18n="dashboardSupportTeam">
+                            Equipo de RecoverTrust
+                        </h4>
+
+                        <p data-i18n="dashboardWelcomeMessage">
+                            Bienvenido a RecoverTrust. Estamos aquí para ayudarte.
+                        </p>
+
+                        <small data-i18n="dashboardJustNow">
+                            Hace unos momentos
+                        </small>
+
+                    </div>
+
+                    <span class="unread-message"></span>
+
                 </div>
-     </div>
+
+            </div>
+
+
+            <!-- CHAT WINDOW -->
             <div class="chat-window" id="chat-window">
 
-    <div class="chat-header">
-    <button id="back-to-messages">
-        <i class="fa-solid fa-arrow-left"></i>
-    </button>
+                <div class="chat-header">
 
-    <div>
-        <h4>Equipo de RecoverTrust</h4>
-        <small>Equipo de soporte</small>
-    </div>
+                    <button id="back-to-messages">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
 
-    <button type="button" id="enable-push-btn">
-        Activar notificaciones
-    </button>
-</div>
+                    <div>
+                        <h4 data-i18n="dashboardSupportTeam">
+                            Equipo de RecoverTrust
+                        </h4>
 
-    <div class="chat-messages" id="chat-messages">
-        <div class="received-message">
-            Hola, bienvenido a RecoverTrust.
-            ¿En qué podemos ayudarte?
-        </div>
-    </div>
+                        <small data-i18n="dashboardSupport">
+                            Equipo de soporte
+                        </small>
+                    </div>
 
-   <div id="client-image-preview"></div>
+                    <button type="button" id="enable-push-btn"
+                        data-i18n="dashboardEnableNotifications">
+                        Activar notificaciones
+                    </button>
 
-<form id="chat-form" >
+                </div>
 
-  <input
-    type="file"
-    id="client-chat-image"
-    accept="image/*"
-    class="visually-hidden"
- 
->
 
-    <label for="client-chat-image" id="client-attach-image" title="Adjuntar foto" >
-        <i class="fas fa-image"></i>
-    </label>
-    <input
-        type="text"
-        id="chat-input"
-        placeholder="Escribe tu mensaje..."
-    >
+                <div class="chat-messages" id="chat-messages">
 
-    <button type="submit">
-        <i class="fas fa-paper-plane"></i>
-    </button>
+                    <div class="received-message"
+                        data-i18n="dashboardChatWelcome">
+                        Hola, bienvenido a RecoverTrust.
+                        ¿En qué podemos ayudarte?
+                    </div>
 
-</form>
+                </div>
 
-</div>
+                <div id="client-image-preview"></div>
+
+                <form id="chat-form">
+
+                    <input
+                        type="file"
+                        id="client-chat-image"
+                        accept="image/*"
+                        class="visually-hidden"
+                    >
+
+                    <label for="client-chat-image"
+                        id="client-attach-image"
+                        title="Adjuntar foto">
+
+                        <i class="fas fa-image"></i>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="Escribe tu mensaje..."
+                        data-i18n-placeholder="dashboardChatPlaceholder"
+                    >
+
+                    <button type="submit">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+            </div>
 
         </section>
 
@@ -165,39 +214,75 @@
         <section class="user-reports" id="my-reports">
 
             <div class="reports-heading">
-                <h2>Mis informes</h2>
+
+                <h2 data-i18n="dashboardMyReports">
+                    Mis informes
+                </h2>
 
                 <a href="report.html" class="view-reports">
-                    Ver informes
+
+                    <span data-i18n="dashboardViewReports">
+                        Ver informes
+                    </span>
+
                     <i class="fas fa-arrow-right"></i>
+
                 </a>
+
             </div>
+
 
             <div class="report-summary">
 
                 <div class="report-item">
+
                     <i class="fas fa-file-alt"></i>
-                    <h3>Enviados</h3>
+
+                    <h3 data-i18n="dashboardSubmitted">
+                        Enviados
+                    </h3>
+
                     <p>0</p>
+
                 </div>
 
+
                 <div class="report-item">
+
                     <i class="fas fa-clock"></i>
-                    <h3>Pendientes</h3>
+
+                    <h3 data-i18n="dashboardPending">
+                        Pendientes
+                    </h3>
+
                     <p>0</p>
+
                 </div>
 
+
                 <div class="report-item">
+
                     <i class="fas fa-check-circle"></i>
-                    <h3>Resueltos</h3>
+
+                    <h3 data-i18n="dashboardResolved">
+                        Resueltos
+                    </h3>
+
                     <p>0</p>
+
                 </div>
 
             </div>
 
+
             <a href="report.html" class="submit-report">
+
                 <i class="fas fa-plus"></i>
-                Enviar un nuevo informe
+
+                <span data-i18n="dashboardNewReport">
+                    Enviar un nuevo informe
+                </span>
+
             </a>
 
         </section>
@@ -206,13 +291,17 @@
         <!-- NOTIFICATIONS -->
         <section class="user-notifications" id="notifications">
 
-            <h2>Notificaciones</h2>
+            <h2 data-i18n="dashboardNotifications">
+                Notificaciones
+            </h2>
 
             <div class="notification-content">
 
                 <i class="fas fa-bell"></i>
 
-                <p>No tienes notificaciones nuevas.</p>
+                <p data-i18n="dashboardNoNotifications">
+                    No tienes notificaciones nuevas.
+                </p>
 
             </div>
 
@@ -220,7 +309,12 @@
 
     </main>
 
+
+    <!-- SCRIPTS -->
     <script src="https://recovertrust-production.up.railway.app/socket.io/socket.io.js"></script>
+
+    <script src="language.js"></script>
+
     <script src="dashboard.js"></script>
 
 </body>

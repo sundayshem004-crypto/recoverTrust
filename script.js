@@ -1,5 +1,5 @@
 
-console.log("RecoverTrust script is running");
+
 const menuBar = document.getElementById("menu-bar");
 const navLinks = document.getElementById("nav-links");
 const menuIcon = document.querySelector("i");
@@ -131,14 +131,13 @@ console.log("CONFIRM BUTTON CLICKED");
     const token = localStorage.getItem("token");
 
    if (!token) {
-    successMessage.textContent =
-        "Por favor, inicia sesión para enviar tu informe.";
+    const t = translations[
+        localStorage.getItem("recovertrust-language") || "es"
+    ];
 
+    successMessage.textContent = t.reportLoginRequired;
     successMessage.style.display = "block";
-
-
     return;
-
 }
 
     confirmReport.disabled = true;
@@ -202,7 +201,11 @@ try {
         reviewSection.style.display = "none";
 
         // Display success message
-        successMessage.textContent = "Tu informe se ha enviado correctamente. Tu equipo lo revisará en breve.";
+       const t = translations[
+       localStorage.getItem("recovertrust-language") || "es"
+           ];
+
+      successMessage.textContent = t.reportSuccess;
         successMessage.style.display = "block";
 
         document.getElementById("dashboard-after-submit")?.remove();
@@ -211,7 +214,7 @@ try {
 
         dashboardButton.id = "dashboard-after-submit";
         dashboardButton.href = "dashboard.html";
-        dashboardButton.textContent = "Ir a mi panel";
+        dashboardButton.textContent = t.reportDashboardButton;
         dashboardButton.className = "btn";
 
 successMessage.insertAdjacentElement("afterend", dashboardButton);
@@ -301,7 +304,8 @@ function displayFiles() {
         }
 
         removeBtn.type = "button";
-        removeBtn.textContent = "Eliminar";
+        removeBtn.textContent =
+    translations[currentLanguage].reportRemoveImage;
         removeBtn.classList.add("remove-btn");
 
         removeBtn.addEventListener("click", () => {
