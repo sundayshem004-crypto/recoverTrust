@@ -1041,6 +1041,18 @@ body{
         font-size: 15px;
     }
 
+    .language-switcher button {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    margin: 15px;
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    color: #ffffff;
+}
+
     .user-dashboard {
         width: 92%;
         margin: 25px auto;
